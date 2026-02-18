@@ -31,7 +31,7 @@ __kernel void draw(
 {
     int it = get_global_id(0);
     
-    float2 uv = (float2) (-0.5 + ((float) (it%width))/(width-1.), 0.5 - ((float) ((it-(it%width)) / width))/(height-1.));
+    float2 uv = (float2) (-0.5f + ((float) (it%width))/(width-1.f), 0.5f - ((float) ((it-(it%width)) / width))/(height-1.f));
 
     result[it] = 0.f;
 

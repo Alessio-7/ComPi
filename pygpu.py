@@ -531,15 +531,15 @@ class AllGPUs:
 
 		platforms  = cl.get_platforms()
 		for i in range(len(platforms)):
-		    devices = platforms[i].get_devices(cl.device_type.GPU)
-		    for j in range(len(devices)):
-		        if "intel" in devices[j].get_info(cl.device_info.NAME).lower():
-		        	Intel_GPUs.append(GPU(i, j))
-		        elif "amd" in devices[j].get_info(cl.device_info.NAME).lower():
-		        	AMD_GPUs.append(GPU(i, j))
-		        else:
-		        	Nvidia_GPUs.append(GPU(i, j))
-		        	
+			devices = platforms[i].get_devices(cl.device_type.GPU)
+			for j in range(len(devices)):
+				if "intel" in devices[j].get_info(cl.device_info.NAME).lower():
+					Intel_GPUs.append(GPU(i, j))
+				elif "amd" in devices[j].get_info(cl.device_info.NAME).lower():
+					AMD_GPUs.append(GPU(i, j))
+				else:
+					Nvidia_GPUs.append(GPU(i, j))
+		
 		self.GPUs = Nvidia_GPUs + Intel_GPUs + AMD_GPUs
 		self.n_GPUs = len(self.GPUs)
 		self._n_missions = 0
@@ -624,9 +624,9 @@ class AllGPUs:
 	def list_devices():
 		platforms  = cl.get_platforms()
 		for i in range(len(platforms)):
-		    devices = platforms[i].get_devices(cl.device_type.GPU)
-		    for j in range(len(devices)):
-		        print("(", i, ",", j, "):", devices[j].get_info(cl.device_info.NAME))
+			devices = platforms[i].get_devices(cl.device_type.GPU)
+			for j in range(len(devices)):
+				print("(", i, ",", j, "):", devices[j].get_info(cl.device_info.NAME))
 
 	@staticmethod
 	def print_info():
@@ -638,22 +638,22 @@ class AllGPUs:
 		print("Platforms Amount:", len(platforms))
 		 
 		for plat in platforms:
-		    print("Platform:", plat.get_info(cl.platform_info.NAME))
-		    print("--Platform Profile:", plat.get_info(cl.platform_info.PROFILE))
-		    print("--Platform Vendor:", plat.get_info(cl.platform_info.VENDOR))
-		    print("--Platform Version:", plat.get_info(cl.platform_info.VERSION))
-		 
-		    devices = plat.get_devices(cl.device_type.GPU)
-		    print("--GPU Amount:", len(devices))
-		 
-		    for device in devices:
-		        print("--GPU:", device.get_info(cl.device_info.NAME))
-		        print("----OpenCL Version:",device.get_info(cl.device_info.OPENCL_C_VERSION))
-		        print("----GPU Vendor:",device.get_info(cl.device_info.VENDOR))
-		        print("----GPU Version:",device.get_info(cl.device_info.VERSION))
-		        print("----GPU Driver Version:",device.get_info(cl.device_info.DRIVER_VERSION))
-		        print("----Max Work Group Size:",device.get_info(cl.device_info.MAX_WORK_GROUP_SIZE))
-		        print("----Max Compute Units:",device.get_info(cl.device_info.MAX_COMPUTE_UNITS))
-		        print("----Max Work Item Size:",device.get_info(cl.device_info.MAX_WORK_ITEM_SIZES))
-		        print("----Local Memory Size:",device.get_info(cl.device_info.LOCAL_MEM_SIZE)/1024, 'KB')
-		        print()
+			print("Platform:", plat.get_info(cl.platform_info.NAME))
+			print("--Platform Profile:", plat.get_info(cl.platform_info.PROFILE))
+			print("--Platform Vendor:", plat.get_info(cl.platform_info.VENDOR))
+			print("--Platform Version:", plat.get_info(cl.platform_info.VERSION))
+			
+			devices = plat.get_devices(cl.device_type.GPU)
+			print("--GPU Amount:", len(devices))
+			
+			for device in devices:
+				print("--GPU:", device.get_info(cl.device_info.NAME))
+				print("----OpenCL Version:",device.get_info(cl.device_info.OPENCL_C_VERSION))
+				print("----GPU Vendor:",device.get_info(cl.device_info.VENDOR))
+				print("----GPU Version:",device.get_info(cl.device_info.VERSION))
+				print("----GPU Driver Version:",device.get_info(cl.device_info.DRIVER_VERSION))
+				print("----Max Work Group Size:",device.get_info(cl.device_info.MAX_WORK_GROUP_SIZE))
+				print("----Max Compute Units:",device.get_info(cl.device_info.MAX_COMPUTE_UNITS))
+				print("----Max Work Item Size:",device.get_info(cl.device_info.MAX_WORK_ITEM_SIZES))
+				print("----Local Memory Size:",device.get_info(cl.device_info.LOCAL_MEM_SIZE)/1024, 'KB')
+				print()

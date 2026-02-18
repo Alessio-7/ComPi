@@ -1,6 +1,9 @@
 from pygpu import *
 import numpy as np
 import matplotlib.pyplot as plt
+import os
+
+os.environ['PYOPENCL_COMPILER_OUTPUT'] = '1'
 
 class ComPi:
 
@@ -19,7 +22,7 @@ class ComPi:
         px = 1/plt.rcParams['figure.dpi'] 
         self.fig = plt.figure(figsize=(self.image_size[0]*px, self.image_size[1]*px))
         self.fig.canvas.manager.set_window_title("float")
-        self.fig.canvas.toolbar.pack_forget()
+        #self.fig.canvas.toolbar.pack_forget()
         self.ax = self.fig.add_axes([0,0,1,1])
         self.ax.set_axis_off()
 
@@ -43,6 +46,7 @@ class ComPi:
         return self.gpu(to_draw, self.buffer_size[0]*self.buffer_size[1], self.image_size[0], self.image_size[1])
 
     def loop(self, steps = -1):
+        plt.ion()
         plt.show(block=False)
         plt.pause(.1)
         bg = self.fig.canvas.copy_from_bbox(self.fig.bbox)
@@ -60,11 +64,11 @@ class ComPi:
             result = self.next(mat)
             draw_mat = self.draw(result)
             mat = result
-            
+
             self.fig.canvas.restore_region(bg)
             im.set(data=draw_mat)
             self.ax.draw_artist(im)
-            self.fig.canvas.blit(self.fig.bbox)
+            self.fig.canvas.draw()
             self.fig.canvas.flush_events()
 
 if __name__ == "__main__":    
@@ -74,5 +78,5 @@ if __name__ == "__main__":
         ("kernels/points.cl", 2, (5, 3), (500, 500), "plasma")
     ]
 
-    pl = ComPi(*params[2])
+    pl = ComPi(*params[1])
     pl.loop()
